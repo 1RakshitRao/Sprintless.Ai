@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* SprintLess AI Dark Theme - Deep Space Aesthetic */
+    --background: 240 10% 4%;
+    --foreground: 210 40% 98%;
+
+    --card: 240 8% 9%;
+    --card-foreground: 210 40% 98%;
+    --card-glow: 240 8% 12%;
+
+    --popover: 240 8% 9%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Electric Blue Primary */
+    --primary: 188 95% 43%;
+    --primary-foreground: 240 10% 4%;
+    --primary-glow: 188 95% 55%;
+
+    /* Purple Accent */
+    --secondary: 270 70% 65%;
+    --secondary-foreground: 240 10% 4%;
+    --secondary-glow: 270 70% 75%;
+
+    --muted: 240 8% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 188 95% 43%;
+    --accent-foreground: 240 10% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 210 40% 98%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 240 10% 4%;
+
+    --border: 240 8% 18%;
+    --input: 240 8% 15%;
+    --ring: 188 95% 43%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar specific */
+    --sidebar-background: 240 10% 3%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-primary: 188 95% 43%;
+    --sidebar-primary-foreground: 240 10% 4%;
+    --sidebar-accent: 240 8% 12%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 240 8% 15%;
+    --sidebar-ring: 188 95% 43%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(188 95% 43%), hsl(270 70% 65%));
+    --gradient-glow: linear-gradient(135deg, hsl(188 95% 43% / 0.2), hsl(270 70% 65% / 0.2));
+    
+    /* Shadows with glow */
+    --shadow-glow-primary: 0 0 20px hsl(188 95% 43% / 0.3);
+    --shadow-glow-secondary: 0 0 20px hsl(270 70% 65% / 0.3);
+    --shadow-card: 0 4px 20px hsl(240 10% 0% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}

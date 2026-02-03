@@ -1,0 +1,69 @@
+[
+  {
+    "title": "Align block validation error messages with test expectations",
+    "user_story": "As a node operator, I want the block validation to raise clear, test\u2011compatible error messages, so that failing blocks are correctly identified and rejected during automated testing.",
+    "acceptance_criteria": [
+      "Given a block with an incorrect last_hash, When Block.is_valid_block is called, Then an Exception is raised with the message 'last_hash must be correct.'",
+      "Given a block that does not meet proof\u2011of\u2011work, When Block.is_valid_block is called, Then an Exception is raised with the message 'Proof of requirement was not met.'",
+      "Given a block with any other validation failure, When Block.is_valid_block is called, Then the original exception message is preserved for debugging."
+    ],
+    "subtasks": [
+      "Update Block.is_valid_block in backend/blockchain/block.py to use the exact error strings expected by tests.",
+      "Add a helper function _raise_error(message) to centralize exception raising (optional).",
+      "Run existing test suite to confirm all validation tests pass.",
+      "Update docstring in is_valid_block to reflect new messages."
+    ],
+    "dependencies": [
+      "backend/blockchain/block.py",
+      "backend/tests/blockchain/test_block.py"
+    ],
+    "blockers": [
+      "None"
+    ]
+  },
+  {
+    "title": "Introduce comprehensive block format validation",
+    "user_story": "As a node operator, I want the system to verify that each incoming block conforms to the required format (fields presence, types, and value ranges), so that malformed blocks are rejected before they affect the chain.",
+    "acceptance_criteria": [
+      "Given a block missing the 'timestamp' field, When Block.is_valid_block is called, Then an Exception is raised with a message indicating a missing required field.",
+      "Given a block where 'difficulty' is not an integer, When Block.is_valid_block is called, Then an Exception is raised with a message about invalid difficulty type.",
+      "Given a block with all required fields correctly typed, When Block.is_valid_block is called, Then no format\u2011related exception is raised."
+    ],
+    "subtasks": [
+      "Define a schema or validation helper (e.g., validate_block_format) in backend/blockchain/block.py.",
+      "Integrate format validation at the start of Block.is_valid_block.",
+      "Create new unit tests in backend/tests/blockchain/test_block.py for each format violation scenario.",
+      "Update documentation to list required block fields and their types."
+    ],
+    "dependencies": [
+      "backend/blockchain/block.py",
+      "backend/tests/blockchain/test_block.py"
+    ],
+    "blockers": [
+      "Clarification needed on any optional fields or future extensions to the block structure."
+    ]
+  },
+  {
+    "title": "Propagate block validation failures to chain validation and node operator UI",
+    "user_story": "As a node operator, I want the blockchain validation routine to reject any chain containing invalid blocks and provide a clear rejection reason, so that I can maintain chain integrity and inform operators of the issue.",
+    "acceptance_criteria": [
+      "Given a chain where a middle block fails format validation, When Blockchain.is_valid_chain is called, Then an Exception is raised with the specific validation error from Block.is_valid_block.",
+      "Given a chain where a block fails proof\u2011of\u2011work, When Blockchain.is_valid_chain is called, Then the chain validation stops and returns the proof\u2011of\u2011work error message.",
+      "Given a valid chain, When Blockchain.is_valid_chain is called, Then no exception is raised and the function returns successfully."
+    ],
+    "subtasks": [
+      "Ensure Blockchain.is_valid_chain catches and re\u2011raises exceptions from Block.is_valid_block without swallowing them.",
+      "Add logging of validation failures in backend/blockchain/blockchain.py for operator visibility.",
+      "Write integration tests in backend/tests/blockchain/test_blockchain.py covering invalid and valid chain scenarios.",
+      "Update README or operator guide with steps to interpret validation error messages."
+    ],
+    "dependencies": [
+      "backend/blockchain/blockchain.py",
+      "backend/blockchain/block.py",
+      "backend/tests/blockchain"
+    ],
+    "blockers": [
+      "Decision needed on whether to wrap exceptions in a custom ValidationError class or keep generic Exception."
+    ]
+  }
+]

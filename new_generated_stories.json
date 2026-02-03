@@ -1,0 +1,72 @@
+[
+  {
+    "title": "Standardize block validation exception messages",
+    "user_story": "As a node operator, I want block validation to raise clear, consistent exception messages, so that I can reliably detect and handle invalid blocks.",
+    "acceptance_criteria": [
+      "Given a block with an incorrect last_hash, When Block.is_valid_block is called, Then it raises an Exception with message containing 'last_hash must be correct.'",
+      "Given a block that fails proof-of-work, When Block.is_valid_block is called, Then it raises an Exception with message containing 'Proof of requirement was not met.'",
+      "Given a block with a mismatched hash, When Block.is_valid_block is called, Then it raises an Exception with message containing 'The block must be correct.'"
+    ],
+    "subtasks": [
+      "Update Block.is_valid_block in backend/blockchain/block.py to use the exact wording expected by tests",
+      "Add constants for exception messages to avoid duplication",
+      "Run existing tests to confirm they now pass",
+      "Update any documentation/comments referencing old messages"
+    ],
+    "dependencies": [
+      "backend/blockchain/block.py",
+      "backend/tests/blockchain/test_block.py"
+    ],
+    "blockers": [
+      "Confirm whether other parts of the system rely on the previous exception text"
+    ]
+  },
+  {
+    "title": "Integrate block validation into blockchain acceptance flow",
+    "user_story": "As a node operator, I want newly mined or received blocks to be automatically validated, so that invalid blocks are rejected before being added to the chain.",
+    "acceptance_criteria": [
+      "Given a newly mined block, When Blockchain.add_block is called, Then Block.is_valid_block is invoked with the previous block and the new block",
+      "Given an invalid block, When Blockchain.add_block is called, Then the method raises an Exception and does not modify the chain",
+      "Given a valid block, When Blockchain.add_block is called, Then the block is appended to the chain"
+    ],
+    "subtasks": [
+      "Create or locate Blockchain class (e.g., backend/blockchain/blockchain.py)",
+      "Implement add_block method that calls Block.is_valid_block",
+      "Ensure add_block updates the internal chain list only on successful validation",
+      "Write unit tests for add_block with valid and invalid blocks",
+      "Update main() demo to use Blockchain.add_block instead of direct mining print"
+    ],
+    "dependencies": [
+      "backend/blockchain/block.py",
+      "backend/blockchain/blockchain.py (new or existing)",
+      "backend/tests/blockchain/test_block.py"
+    ],
+    "blockers": [
+      "Missing Blockchain class definition in the repository",
+      "Decision on return type or error handling strategy for add_block (raise vs. error code)"
+    ]
+  },
+  {
+    "title": "Expand test coverage for block validation scenarios",
+    "user_story": "As a node operator, I want comprehensive automated tests for block validation, so that future changes do not break the validation logic.",
+    "acceptance_criteria": [
+      "Given a block with difficulty change greater than 1, When Block.is_valid_block is called, Then it raises an Exception with appropriate message",
+      "Given a block with correct fields, When Block.is_valid_block is called, Then no Exception is raised",
+      "Given a block with corrupted data field, When Block.is_valid_block is called, Then it raises an Exception indicating hash mismatch"
+    ],
+    "subtasks": [
+      "Add test for difficulty adjustment rule violation",
+      "Add test confirming successful validation of a correctly mined block",
+      "Add test for data tampering leading to hash mismatch",
+      "Run full test suite and ensure 100% pass",
+      "Update pytest fixtures if needed for reusable block generation"
+    ],
+    "dependencies": [
+      "backend/tests/blockchain/test_block.py",
+      "backend/blockchain/block.py"
+    ],
+    "blockers": [
+      "Need clarification on expected exception message for difficulty violation"
+    ]
+  }
+]
